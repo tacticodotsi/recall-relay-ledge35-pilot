@@ -1,0 +1,55 @@
+{
+  "started_utc": "2026-12-25T07:45:56.454289+00:00",
+  "profile": {
+    "backend": "agy",
+    "model": "gemini-helium-low",
+    "permission_denials": [
+      "read_file(*)",
+      "write_file(*)",
+      "read_url(*)",
+      "execute_url(*)",
+      "download_url(*)",
+      "command(*)",
+      "mcp(*)"
+    ],
+    "prompt": "relay-v1",
+    "source_bytes": 16000
+  },
+  "cases": 50,
+  "sides": [
+    {
+      "label": "first",
+      "run": {
+        "protocol": "recall-relay-50-v1",
+        "dataset": "d6f21ea9d60a0d56f34a05b609c79c88a451d2ae03597821ea3d5a9678c3a442",
+        "manifest": "99c2361e1337914f18dc20d1b9b6cb518cbc374edafdf70dd88fe531bd556aa1",
+        "adapter": "atmem_local.py",
+        "adapter_sha": "e101e145ce872f1ca1fdf285706b91dd975fcbbfd5cde7539e12abe17b044730",
+        "python": "3.12.3",
+        "platform": "Linux",
+        "machine": "x86_64",
+        "runner_sha": "3c36bcbafbdc8c668fca42ea4d34ee262ffb25f3ac97c9951d0ae5513d0e45a8",
+        "jobs": 1,
+        "count": 50
+      },
+      "results_sha": "4ec1bfd5c8384a13f4c2f0ae53cf965b90eedee8bc4c69895ca5e9635af4f9ec"
+    },
+    {
+      "label": "second",
+      "run": {
+        "protocol": "recall-relay-50-v1",
+        "dataset": "d6f21ea9d60a0d56f34a05b609c79c88a451d2ae03597821ea3d5a9678c3a442",
+        "manifest": "99c2361e1337914f18dc20d1b9b6cb518cbc374edafdf70dd88fe531bd556aa1",
+        "adapter": "ledge.py",
+        "adapter_sha": "f09162105f8cb6ec8f11f29135a155578acab7a4901dcbdf47253390c6bbf47e",
+        "python": "3.12.3",
+        "platform": "Linux",
+        "machine": "x86_64",
+        "runner_sha": "3c36bcbafbdc8c668fca42ea4d34ee262ffb25f3ac97c9951d0ae5513d0e45a8",
+        "jobs": 1,
+        "count": 50
+      },
+      "results_sha": "3646f3047990f905dd21b4f274f54b974914351de1136dd672e37eee977f3a27"
+    }
+  ]
+}

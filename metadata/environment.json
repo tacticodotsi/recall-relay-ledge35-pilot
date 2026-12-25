@@ -1,0 +1,111 @@
+{
+  "schema_version": "tactico-recall-relay-audit-v1",
+  "generated_utc": "2026-12-25T07:55:00Z",
+  "upstream_harness": {
+    "repo": "https://github.com/aetna000/recall-relay",
+    "fork": "https://github.com/gamesonrblx/recall-relay",
+    "commit": "dfee8a6",
+    "protocol": "recall-relay-50-v1",
+    "runner_sha256": "3c36bcbafbdc8c668fca42ea4d34ee262ffb25f3ac97c9951d0ae5513d0e45a8",
+    "dataset_sha256": "d6f21ea9d60a0d56f34a05b609c79c88a451d2ae03597821ea3d5a9678c3a442",
+    "manifest_sha256": "99c2361e1337914f18dc20d1b9b6cb518cbc374edafdf70dd88fe531bd556aa1",
+    "jobs": 1
+  },
+  "compute": {
+    "provider": "Boat Linux VMs (dedicated Colab Eval Compute)",
+    "vms": [
+      {
+        "name": "Colab Eval Compute 1",
+        "sandbox_id": "bx_53fjek6g",
+        "type": "large",
+        "vcpu": 8,
+        "memory_gb": 16,
+        "os": "Linux x86_64",
+        "python": "3.12.3",
+        "workloads": ["atmem-50", "ledge-bge-r3-50", "helium-bge-50"]
+      },
+      {
+        "name": "Colab Eval Compute 2",
+        "sandbox_id": "bx_xju65jnc",
+        "type": "large",
+        "vcpu": 8,
+        "memory_gb": 16,
+        "os": "Linux x86_64",
+        "python": "3.12.3",
+        "workloads": ["atmem-50 (reproduced)", "ledge-lexical-r3-50", "helium-lexical-50"]
+      }
+    ]
+  },
+  "systems": {
+    "atmem_local": {
+      "version": "2.9.3",
+      "adapter": "adapters/atmem_local.py",
+      "adapter_sha256": "e101e145ce872f1ca1fdf285706b91dd975fcbbfd5cde7539e12abe17b044730",
+      "embeddings": false
+    },
+    "ledge_3_5_passive_bge": {
+      "version": "ledge-3.5-passive-bge@e7126ea",
+      "adapter": "adapters/ledge.py",
+      "adapter_sha256": "f09162105f8cb6ec8f11f29135a155578acab7a4901dcbdf47253390c6bbf47e",
+      "retrieval_path": "r3_two_hop_retrieve(variant='l35_passive', enable_two_hop=True)",
+      "provenance": "native source turn IDs (exact RetrievalPassage.source_id, best-first)",
+      "embeddings": true,
+      "embedding_model": {
+        "name": "BAAI/bge-small-en-v1.5 (uint8 ONNX)",
+        "onnxruntime": "1.23.2",
+        "disk_cache": false,
+        "assets": {
+          "model_uint8.onnx": {
+            "bytes": 33760859,
+            "sha256": "6ec7329d42bc829e909a02d02b044da5271a70af8245417dc31f7ad07a56799c"
+          },
+          "tokenizer.json": {
+            "bytes": 711396,
+            "sha256": "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66"
+          }
+        }
+      }
+    },
+    "ledge_3_5_passive_lexical": {
+      "version": "ledge-3.5-passive-lexical@e7126ea",
+      "adapter": "adapters/ledge.py",
+      "adapter_sha256": "f09162105f8cb6ec8f11f29135a155578acab7a4901dcbdf47253390c6bbf47e",
+      "retrieval_path": "r3_two_hop_retrieve(variant='l35_passive', enable_two_hop=True, encoder=None)",
+      "provenance": "native source turn IDs (exact RetrievalPassage.source_id, best-first)",
+      "embeddings": false,
+      "note": "No-embedding ablation of LEDGE 3.5 passive retrieval for strict parity with atmem_local."
+    }
+  },
+  "reader": {
+    "backend": "agy",
+    "provider": "Google Antigravity CLI",
+    "model": "gemini-helium-low",
+    "prompt": "relay-v1",
+    "source_bytes_cap": 16000,
+    "tools_denied": [
+      "read_file(*)",
+      "write_file(*)",
+      "read_url(*)",
+      "execute_url(*)",
+      "download_url(*)",
+      "command(*)",
+      "mcp(*)"
+    ],
+    "openrouter_spend_usd": 0.0
+  },
+  "blind_grading_hygiene": {
+    "included_publicly": [
+      "runs/atmem-50/{run.json,results.jsonl}",
+      "runs/ledge-bge-r3-50/{run.json,results.jsonl}",
+      "runs/ledge-lexical-r3-50/{run.json,results.jsonl}",
+      "runs/helium-bge-50/{pair.json,review/review.json}",
+      "runs/helium-lexical-50/{pair.json,review/review.json}"
+    ],
+    "withheld_until_blind_grading_complete": [
+      "runs/helium-bge-50/review/key.private.json",
+      "runs/helium-bge-50/{first,second}/answers.jsonl",
+      "runs/helium-lexical-50/review/key.private.json",
+      "runs/helium-lexical-50/{first,second}/answers.jsonl"
+    ]
+  }
+}
